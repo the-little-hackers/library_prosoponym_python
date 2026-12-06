@@ -23,13 +23,13 @@
 
 from typing import Sequence
 
-from thelittlehackers.exceptions import TheLittleHackersBaseError
+from thelittlehackers.exceptions import ErrorCodeException
 
 from thelittlehackers.prosoponym.constants import LexicalNameComponent
 from thelittlehackers.prosoponym.constants import ProsoponymErrorCode
 
 
-class IncompleteFullNameError(TheLittleHackersBaseError):
+class IncompleteFullNameError(ErrorCodeException):
     """
     Raised when no lexical name order can be determined for formatting
     a person's full name.
@@ -41,7 +41,7 @@ class IncompleteFullNameError(TheLittleHackersBaseError):
         )
 
 
-class IndeterminateLexicalNameOrderError(TheLittleHackersBaseError):
+class IndeterminateLexicalNameOrderError(ErrorCodeException):
     """
     Raised when no lexical name order can be determined for formatting a
     person's full name.
@@ -54,7 +54,7 @@ class IndeterminateLexicalNameOrderError(TheLittleHackersBaseError):
         )
 
 
-class InvalidLexicalNameOrderError(TheLittleHackersBaseError):
+class InvalidLexicalNameOrderError(ErrorCodeException):
     """
     Raised when a person's full name is not formatted according to the
     lexical order of their culture.
@@ -66,7 +66,7 @@ class InvalidLexicalNameOrderError(TheLittleHackersBaseError):
         )
 
 
-class MissingNameComponentsError(TheLittleHackersBaseError):
+class MissingNameComponentsError(ErrorCodeException):
     """
     Indicate that some components of a first or last name of a person are
     missing in the full name of this person.
